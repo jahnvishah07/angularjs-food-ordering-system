@@ -21,25 +21,6 @@ A responsive Single Page Application (SPA) built using AngularJS that allows use
 - AngularJS
 - Angular Route
 
-## Project Structure
-
-```
-angularjs-food-ordering-system/
-│
-├── app/
-│   ├── controllers/
-│   ├── services/
-│   ├── templates/
-│   └── images/
-│
-├── index.html
-├── app.js
-├── style.css
-├── angular.js
-├── angular-route.js
-└── README.md
-```
-
 ## How to Run
 
 1. Download or clone the repository.
