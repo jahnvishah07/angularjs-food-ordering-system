@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html ng-app="foodApp">
+<head>
+    <meta charset="UTF-8">
+    <title>FoodHub - Food Ordering App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body ng-controller="mainController">
+
+<header>
+    <div class="header-inner">
+        <div class="logo">FoodHub</div>
+        <nav>
+            <a ng-click="goTo('home')" ng-class="{active: page=='home'}">Home</a>
+            <a ng-click="goTo('menu')" ng-class="{active: page=='menu'}">Menu</a>
+            <a ng-click="goTo('cart')" ng-class="{active: page=='cart'}">Cart
+                <span class="cart-count" ng-show="cart.length > 0">{{cart.length}}</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <div ng-show="page == 'home'">
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Welcome to FoodHub!</h1>
+                <p>Order your favourite food online &mdash; fresh, fast and delicious.</p>
+                <button class="btn-order" ng-click="goTo('menu')">Order Now</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Popular Dishes</h2>
+            <p class="section-sub">Our most loved items by customers</p>
+            <div class="cards-container">
+                <div class="card" ng-repeat="item in popular">
+                    <div class="card-img-wrap">
+                        <img ng-src="{{item.image}}" alt="{{item.name}}">
+                        <span class="badge">{{item.category}}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>{{item.name}}</h3>
+                        <p class="desc">{{item.description}}</p>
+                        <div class="card-footer-row">
+                            <span class="price">&#8377;{{item.price}}</span>
+                            <button class="btn-small" ng-click="goTo('menu')">View Menu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2 class="section-title feat-title">Why Choose FoodHub?</h2>
+            <div class="features">
+                <div class="feature-box">
+                    <h4>Fast Delivery</h4>
+                    <p>Get your food delivered in under 30 minutes</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Fresh Ingredients</h4>
+                    <p>We use only the freshest, quality ingredients</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Best Prices</h4>
+                    <p>Affordable meals without compromising taste</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Top Rated</h4>
+                    <p>Loved by thousands of happy customers</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div ng-show="page == 'menu'">
+        <div class="section">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-sub">Choose from our wide variety of delicious dishes</p>
+
+            <div class="toast" ng-show="addedMsg != ''">{{addedMsg}}</div>
+
+            <div class="cards-container">
+                <div class="card" ng-repeat="item in foodItems">
+                    <div class="card-img-wrap">
+                        <img ng-src="{{item.image}}" alt="{{item.name}}">
+                        <span class="badge">{{item.category}}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>{{item.name}}</h3>
+                        <p class="desc">{{item.description}}</p>
+                        <div class="card-footer-row">
+                            <span class="price">&#8377;{{item.price}}</span>
+                            <button class="btn-add" ng-click="addToCart(item)">+ Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div ng-show="page == 'cart'">
+        <div class="section">
+            <h2 class="section-title">Your Cart</h2>
+
+            <div class="empty-cart" ng-show="cart.length === 0">
+                <p class="empty-label">Your cart is empty!</p>
+                <button class="btn-order" ng-click="goTo('menu')">Browse Menu</button>
+            </div>
+
+            <div ng-show="cart.length > 0">
+                <div class="cart-table">
+                    <div class="cart-header">
+                        <span>Image</span>
+                        <span>Name</span>
+                        <span>Category</span>
+                        <span>Price</span>
+                        <span>Remove</span>
+                    </div>
+                    <div class="cart-row" ng-repeat="item in cart">
+                        <span><img ng-src="{{item.image}}" alt="{{item.name}}" class="cart-img"></span>
+                        <span>{{item.name}}</span>
+                        <span><em>{{item.category}}</em></span>
+                        <span class="price">&#8377;{{item.price}}</span>
+                        <span>
+                            <button class="btn-remove" ng-click="removeItem($index)">X</button>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="cart-total">
+                    <p>Total Items: <strong>{{cart.length}}</strong></p>
+                    <p class="total-price">Grand Total: <strong>&#8377;{{getTotal()}}</strong></p>
+                    <button class="btn-order" ng-click="placeOrder()">Place Order</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <p>FoodHub &mdash; Delicious food delivered to your door</p>
+        <p>&copy; 2026 FoodHub | All Rights Reserved</p>
+    </div>
+</footer>
+
+<script src="angular.js"></script>
+<script src="angular-route.js"></script>
+
+<script>
+var app = angular.module("foodApp", []);
+
+app.controller("mainController", function($scope, $timeout) {
+
+    $scope.page = "home";
+    $scope.addedMsg = "";
+
+    $scope.goTo = function(p) {
+        $scope.page = p;
+    };
+
+    $scope.foodItems = [
+        {
+            name: "Margherita Pizza",
+            price: 299,
+            category: "Fast Food",
+            image: "app/images/pizza.jpg",
+            description: "Classic tomato base with mozzarella cheese"
+        },
+        {
+            name: "Cheese Burger",
+            price: 199,
+            category: "Fast Food",
+            image: "app/images/burger.jpg",
+            description: "Juicy beef patty with cheddar cheese & lettuce"
+        },
+        {
+            name: "Hot Coffee",
+            price: 99,
+            category: "Beverages",
+            image: "app/images/coffee.jpg",
+            description: "Freshly brewed aromatic hot coffee"
+        },
+        {
+            name: "Fruit Punch",
+            price: 79,
+            category: "Beverages",
+            image: "app/images/drink.jpg",
+            description: "Refreshing mix of tropical fruits"
+        },
+        {
+            name: "Chocolate Dessert",
+            price: 149,
+            category: "Desserts",
+            image: "app/images/dessert.jpg",
+            description: "Rich chocolate mousse with whipped cream"
+        },
+        {
+            name: "Pepperoni Pizza",
+            price: 349,
+            category: "Fast Food",
+            image: "app/images/pizza.jpg",
+            description: "Loaded with pepperoni slices and extra cheese"
+        },
+        {
+            name: "Veggie Burger",
+            price: 169,
+            category: "Fast Food",
+            image: "app/images/burger.jpg",
+            description: "Crispy veggie patty with fresh vegetables"
+        },
+        {
+            name: "Cold Coffee",
+            price: 119,
+            category: "Beverages",
+            image: "app/images/coffee.jpg",
+            description: "Chilled blended coffee with vanilla ice cream"
+        }
+    ];
+
+    $scope.popular = $scope.foodItems.slice(0, 4);
+
+    $scope.cart = [];
+
+    $scope.addToCart = function(item) {
+        $scope.cart.push(item);
+        $scope.addedMsg = item.name + " added to cart!";
+        $timeout(function() {
+            $scope.addedMsg = "";
+        }, 2000);
+    };
+
+    $scope.removeItem = function(index) {
+        $scope.cart.splice(index, 1);
+    };
+
+    $scope.getTotal = function() {
+        var sum = 0;
+        for (var i = 0; i < $scope.cart.length; i++) {
+            sum += $scope.cart[i].price;
+        }
+        return sum;
+    };
+
+    $scope.placeOrder = function() {
+        alert("Order placed successfully! Thank you for ordering from FoodHub!");
+        $scope.cart = [];
+        $scope.page = "home";
+    };
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<div class="hero">
+    <div class="hero-content">
+        <h1>{{ message }}</h1>
+        <p>{{ subMessage }}</p>
+        <a href="#/menu" class="btn-order">Order Now</a>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">Popular Dishes</h2>
+    <p class="section-sub">Our most loved items by customers</p>
+
+    <div class="cards-container">
+        <div class="card" ng-repeat="item in popular">
+            <div class="card-img-wrap">
+                <img ng-src="{{ item.image }}" alt="{{ item.name }}">
+                <span class="badge">{{ item.category }}</span>
+            </div>
+            <div class="card-body">
+                <h3>{{ item.name }}</h3>
+                <p class="desc">{{ item.description }}</p>
+                <div class="card-footer">
+                    <span class="price">&#8377;{{ item.price }}</span>
+                    <a href="#/menu" class="btn-small">View Menu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <h2 class="section-title">Why Choose FoodHub?</h2>
+    <div class="features">
+        <div class="feature-box">
+            <h4>Fast Delivery</h4>
+            <p>Get your food delivered in under 30 minutes</p>
+        </div>
+        <div class="feature-box">
+            <h4>Fresh Ingredients</h4>
+            <p>We use only the freshest, quality ingredients</p>
+        </div>
+        <div class="feature-box">
+            <h4>Best Prices</h4>
+            <p>Affordable meals without compromising taste</p>
+        </div>
+        <div class="feature-box">
+            <h4>Top Rated</h4>
+            <p>Loved by thousands of happy customers</p>
+        </div>
+    </div>
+</div>
